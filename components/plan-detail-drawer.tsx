@@ -286,7 +286,7 @@ export function PlanDetailDrawer({
             {ottApps.length > 0 && (
               <div className="mt-6">
                 <p className="drawer-label">
-                  {t.common.ottApps} — {plan.ottCount}
+                  {t.common.ottApps} — {plan.ottCount ?? ottApps.length}
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {ottApps.map((app) => (

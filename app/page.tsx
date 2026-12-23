@@ -3,16 +3,18 @@ import { LanguageProvider } from '@/components/language-provider'
 import { PlanExplorer } from '@/components/plan-explorer'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { PLANS, WHATSAPP_NUMBER } from '@/lib/plans'
+import { getCatalogue } from '@/lib/catalogue'
 
-export default function Page() {
+export default async function Page() {
+  const { plans, whatsappNumber, offerBanner } = await getCatalogue()
+
   return (
     <LanguageProvider>
       <div className="app-shell" id="top">
-        <SiteHeader />
+        <SiteHeader whatsappNumber={whatsappNumber} />
         <main className="page-main">
-          <Hero />
-          <PlanExplorer plans={PLANS} whatsappNumber={WHATSAPP_NUMBER} />
+          <Hero whatsappNumber={whatsappNumber} />
+          <PlanExplorer plans={plans} whatsappNumber={whatsappNumber} offerBanner={offerBanner} />
         </main>
         <SiteFooter />
       </div>

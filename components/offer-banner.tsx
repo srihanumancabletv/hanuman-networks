@@ -2,15 +2,19 @@
 
 import { useState } from 'react'
 import { Gift, X } from 'lucide-react'
-import { OFFER_BANNER } from '@/lib/plans'
+import type { OfferBanner as OfferBannerConfig } from '@/lib/plans'
 import { useLanguage } from './language-provider'
 
+type OfferBannerProps = {
+  offerBanner: OfferBannerConfig
+}
+
 /** Renders only when the catalogue's offerBanner is switched on. */
-export function OfferBanner() {
+export function OfferBanner({ offerBanner }: OfferBannerProps) {
   const { t } = useLanguage()
   const [dismissed, setDismissed] = useState(false)
 
-  if (!OFFER_BANNER.enabled || dismissed) return null
+  if (!offerBanner.enabled || dismissed) return null
 
   return (
     <aside className="offer-banner" aria-label={t.hero.offerAriaLabel}>
@@ -18,13 +22,13 @@ export function OfferBanner() {
         <Gift className="size-[22px]" />
       </span>
       <div className="offer-copy">
-        <p className="offer-eyebrow">{OFFER_BANNER.eyebrow}</p>
-        <h2>{OFFER_BANNER.title}</h2>
-        <p>{OFFER_BANNER.message}</p>
+        <p className="offer-eyebrow">{offerBanner.eyebrow}</p>
+        <h2>{offerBanner.title}</h2>
+        <p>{offerBanner.message}</p>
       </div>
-      {OFFER_BANNER.ctaLabel && (
+      {offerBanner.ctaLabel && (
         <a className="offer-cta" href="#plans">
-          {OFFER_BANNER.ctaLabel}
+          {offerBanner.ctaLabel}
           <span aria-hidden="true">↘</span>
         </a>
       )}

@@ -8,6 +8,7 @@ import {
   getSpeedMbps,
   getSpeedOptions,
   matchesQuery,
+  type OfferBanner as OfferBannerConfig,
   type Plan,
   type PlanType,
   type SortKey,
@@ -66,9 +67,10 @@ function sortPlans(plans: Plan[], sort: SortKey): Plan[] {
 type PlanExplorerProps = {
   plans: Plan[]
   whatsappNumber: string
+  offerBanner: OfferBannerConfig
 }
 
-export function PlanExplorer({ plans, whatsappNumber }: PlanExplorerProps) {
+export function PlanExplorer({ plans, whatsappNumber, offerBanner }: PlanExplorerProps) {
   const { t } = useLanguage()
   const [tab, setTab] = useState<PlanType>('ott')
   const [query, setQuery] = useState('')
@@ -113,7 +115,7 @@ export function PlanExplorer({ plans, whatsappNumber }: PlanExplorerProps) {
 
   return (
     <section id="plans" className="catalogue-section" aria-labelledby="plans-title">
-      <OfferBanner />
+      <OfferBanner offerBanner={offerBanner} />
 
       <div className="catalogue-heading">
         <h2 id="plans-title">{t.home.title}</h2>

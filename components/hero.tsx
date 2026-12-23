@@ -1,9 +1,12 @@
 'use client'
 
-import { WHATSAPP_NUMBER } from '@/lib/plans'
 import { useLanguage } from './language-provider'
 
-export function Hero() {
+type HeroProps = {
+  whatsappNumber: string
+}
+
+export function Hero({ whatsappNumber }: HeroProps) {
   const { t } = useLanguage()
 
   return (
@@ -28,7 +31,7 @@ export function Hero() {
             </a>
             <a
               className="button-secondary"
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
             >

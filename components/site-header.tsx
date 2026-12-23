@@ -1,9 +1,12 @@
 'use client'
 
-import { WHATSAPP_NUMBER } from '@/lib/plans'
 import { useLanguage } from './language-provider'
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  whatsappNumber: string
+}
+
+export function SiteHeader({ whatsappNumber }: SiteHeaderProps) {
   const { lang, setLang, t } = useLanguage()
 
   return (
@@ -32,7 +35,7 @@ export function SiteHeader() {
 
         <a
           className="header-contact"
-          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          href={`https://wa.me/${whatsappNumber}`}
           target="_blank"
           rel="noopener noreferrer"
         >

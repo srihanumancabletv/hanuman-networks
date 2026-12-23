@@ -1,5 +1,3 @@
-import rawCatalogue from './plans.json'
-
 export type PlanType = 'ott' | 'internet' | 'combo'
 export type PlanCategory = 'basic' | 'standard' | 'premium' | 'ultra'
 
@@ -27,7 +25,7 @@ export type Plan = {
   speedMbps?: number
   tvChannels?: number | null
   tvChannelList?: string[]
-  ottCount: number
+  ottCount?: number
   ottApps?: string[]
   note?: string
 }
@@ -41,18 +39,12 @@ export type OfferBanner = {
   ctaTarget?: string
 }
 
-type Catalogue = {
+export type Catalogue = {
   whatsappNumber: string
   operatorName: string
   offerBanner: OfferBanner
   plans: Plan[]
 }
-
-const catalogue = rawCatalogue as unknown as Catalogue
-
-export const PLANS: Plan[] = catalogue.plans
-export const WHATSAPP_NUMBER: string = catalogue.whatsappNumber
-export const OFFER_BANNER: OfferBanner = catalogue.offerBanner
 
 export const SORT_KEYS = [
   'recommended',

@@ -33,7 +33,7 @@ export function buildOrderMessage(
   if (speedMbps !== null && (plan.type === 'internet' || plan.type === 'combo')) {
     lines.push(`• Speed / వేగం: *${speedMbps} Mbps*`)
   }
-  if ((plan.type === 'ott' || plan.type === 'combo') && plan.ottCount > 0) {
+  if ((plan.type === 'ott' || plan.type === 'combo') && (plan.ottCount ?? 0) > 0) {
     lines.push(`• OTT Apps: *${plan.ottCount} apps*`)
   }
   if (plan.type === 'combo' && plan.tvChannels != null) {
