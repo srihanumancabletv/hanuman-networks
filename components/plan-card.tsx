@@ -64,13 +64,13 @@ export function PlanCard({
         )}
       </div>
 
-      {speedOptions.length > 0 && (
-        <div className="mt-3.5 grid grid-cols-4 gap-1.5" role="group" aria-label={t.plan.speed}>
+      {speedOptions.length > 1 && (
+        <div className="variant-row mt-3.5" role="group" aria-label={t.plan.speed}>
           {speedOptions.map((option, index) => (
             <button
               key={option.speedMbps}
               type="button"
-              className="speed-tab"
+              className="variant-tab"
               aria-pressed={index === speedIndex}
               title={`${option.speedMbps} ${t.common.mbps} — ₹${formatINR(option.pricing[0].price)}`}
               onClick={() => onSpeedChange(index)}
@@ -83,7 +83,7 @@ export function PlanCard({
 
       {pricing.length > 1 && (
         <div
-          className={`${speedOptions.length > 0 ? 'mt-1.5' : 'mt-3.5'} flex flex-wrap gap-1.5`}
+          className={`${speedOptions.length > 1 ? 'mt-1.5' : 'mt-3.5'} variant-row`}
           role="group"
           aria-label={t.plan.validity}
         >
@@ -91,7 +91,7 @@ export function PlanCard({
             <button
               key={option.label}
               type="button"
-              className="option-tab"
+              className="variant-tab"
               aria-pressed={index === activePricingIndex}
               title={`${option.label} — ₹${formatINR(option.price)}`}
               onClick={() => onPricingChange(index)}
@@ -103,14 +103,7 @@ export function PlanCard({
       )}
 
       <div className="mt-3.5">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <p className="price">₹{formatINR(activePricing.price)}</p>
-          {speedOptions.length > 1 && (
-            <span className="text-[10.5px] font-medium tracking-[.02em] text-muted/80">
-              × 3 · × 6 · × 12 months
-            </span>
-          )}
-        </div>
+        <p className="price">₹{formatINR(activePricing.price)}</p>
         <p className="mt-1 text-[11px] text-muted">{activePricing.label}</p>
       </div>
 
