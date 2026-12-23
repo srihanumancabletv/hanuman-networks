@@ -1,0 +1,741 @@
+{
+  "whatsappNumber": "919948771518",
+  "operatorName": "Hanuman Networks",
+  "offerBanner": {
+    "enabled": false,
+    "eyebrow": "LIMITED-TIME FESTIVE SPECIAL OFFER! (Offer valid until October 31 only!)",
+    "title": "Internet + Router for just ₹1,500 for 2 months! ఇంటర్నెట్ + రూటర్ 2 నెలలకు కేవలం ₹1,500 మాత్రమే!",
+    "message": "Celebrate more. Pay less.",
+    "ctaLabel": "Explore plans",
+    "ctaTarget": "plans",
+    "theme": "festive"
+  },
+  "plans": [
+    {
+      "id": "hn-emax-pack",
+      "type": "ott",
+      "name": "HN EMAX PACK",
+      "pricing": [
+        {
+          "label": "3 Months",
+          "months": 3,
+          "price": 769
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 1529
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 3019
+        }
+      ],
+      "ottCount": 19,
+      "ottApps": [
+        "JIO HOTSTAR",
+        "ETV WIN",
+        "ZEE5",
+        "SONY LIV",
+        "SUN NXT",
+        "SHEMAROO ME",
+        "AHA TELUGU",
+        "FANCODE",
+        "DISCOVERY+",
+        "HUNGAMA OTT",
+        "AAO NXT",
+        "AHA TAMIL",
+        "SHORTS TV",
+        "VZY",
+        "SANSKAR",
+        "TARANG",
+        "STAGE",
+        "VRPLAY"
+      ],
+      "note": "You can select Fancode, Prime video (1 Device) or Jio Hotstar",
+      "category": "premium",
+      "isPopular": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "hn-master-all",
+      "type": "ott",
+      "name": "HN MASTER ALL",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 299
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 1789
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 3589
+        }
+      ],
+      "ottCount": 18,
+      "ottApps": [
+        "AMAZON PRIME LITE",
+        "JIO HOTSTAR",
+        "ETV WIN",
+        "ZEE5",
+        "SONY LIV",
+        "AHA TELUGU",
+        "SUN NXT",
+        "SHEMAROO ME",
+        "DISTRO TV",
+        "HUNGAMA OTT",
+        "AAO NXT",
+        "AHA TAMIL",
+        "VRPLAY",
+        "TARANG",
+        "STAGE",
+        "NAMMA FLIX",
+        "GAMEZOP",
+        "QUIZZOP",
+        "VZY"
+      ],
+      "note": "Prime Video is only for single screen",
+      "category": "ultra",
+      "isPopular": false,
+      "sortOrder": 4
+    },
+    {
+      "id": "Hn-Hotstar-Combo",
+      "type": "ott",
+      "name": "HN HOTSTAR COMBO",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 179
+        },
+        {
+          "label": "3 Monthly",
+          "months": 3,
+          "price": 529
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 1020
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 1989
+        }
+      ],
+      "ottCount": 12,
+      "ottApps": [
+        "ZEE5",
+        "JIO HOTSTAR",
+        "FANCODE",
+        "STAGE",
+        "VR PLAY",
+        "SHEMAROO",
+        "SHORTS TV",
+        "DISCOVERY+",
+        "VZY",
+        "HUNGAMA OTT",
+        "RAJ DIGITAL",
+        "AAO NXT"
+      ],
+      "category": "standard",
+      "isPopular": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "Hn-Prime-Combo",
+      "type": "ott",
+      "name": "HN PRIME COMBO",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 159
+        },
+        {
+          "label": "3 Monthly",
+          "months": 3,
+          "price": 477
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 949
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 1729
+        }
+      ],
+      "ottCount": 11,
+      "ottApps": [
+        "ZEE5",
+        "AMAZON PRIME LITE",
+        "SONY LIV",
+        "STAGE",
+        "VR PLAY",
+        "NAMMA FLIX",
+        "TARANG",
+        "DISCOVERY+",
+        "QUIZZOP",
+        "GAMEZOP",
+        "AAO NXT"
+      ],
+      "note": "Prime Video is only for single screen",
+      "category": "standard",
+      "isPopular": false,
+      "sortOrder": 3
+    },
+    {
+      "id": "Hn-Prime",
+      "type": "ott",
+      "name": "HN PRIME",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 79
+        }
+      ],
+      "ottCount": 6,
+      "ottApps": [
+        "AMAZON PRIME LITE",
+        "DISCOVERY+",
+        "VZY",
+        "SHEMAROO",
+        "SANSKAR",
+        "RAJ DIGITAL"
+      ],
+      "note": "Prime Video is only for single screen",
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 6
+    },
+    {
+      "id": "Hn-Hotstar",
+      "type": "ott",
+      "name": "HN HOTSTAR",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 100
+        }
+      ],
+      "ottCount": 4,
+      "ottApps": [
+        "JIO HOTSTAR",
+        "DISCOVERY+",
+        "VZY",
+        "SHEMAROO"
+      ],
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 7
+    },
+    {
+      "id": "Hn-Etvwin",
+      "type": "ott",
+      "name": "HN ETV WIN",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 40
+        }
+      ],
+      "ottCount": 1,
+      "ottApps": [
+        "ETV WIN"
+      ],
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 8
+    },
+    {
+      "id": "Hn-Netflix",
+      "type": "ott",
+      "name": "HN NETFLIX",
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 149
+        }
+      ],
+      "ottCount": 1,
+      "ottApps": [
+        "NETFLIX"
+      ],
+      "category": "basic",
+      "note": "Netflix 4K is only for single screen",
+      "isPopular": false,
+      "sortOrder": 9
+    },
+    {
+      "id": "internet-30mbps",
+      "type": "internet",
+      "name": "30 Mbps Broadband",
+      "speedMbps": 30,
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 370
+        }
+      ],
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "internet-40mbps",
+      "type": "internet",
+      "name": "40 Mbps Broadband",
+      "speedMbps": 40,
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 470
+        }
+      ],
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "internet-60mbps",
+      "type": "internet",
+      "name": "60 Mbps Broadband",
+      "speedMbps": 60,
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 570
+        }
+      ],
+      "category": "standard",
+      "isPopular": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "internet-100mbps",
+      "type": "internet",
+      "name": "100 Mbps Broadband",
+      "speedMbps": 100,
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 670
+        }
+      ],
+      "category": "premium",
+      "isPopular": false,
+      "sortOrder": 4
+    },
+    {
+      "id": "internet-200mbps",
+      "type": "internet",
+      "name": "200 Mbps Broadband",
+      "speedMbps": 200,
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 770
+        }
+      ],
+      "category": "ultra",
+      "isPopular": false,
+      "sortOrder": 5
+    },
+    {
+      "id": "cable-tv-30mbps",
+      "type": "combo",
+      "name": "Cable TV + 30 Mbps",
+      "speedMbps": 30,
+      "tvChannels": 250,
+      "tvChannelList": [
+        "Gemini HD",
+        "ETV HD",
+        "Zee Telugu HD",
+        "ETV Cinema",
+        "Maa HD",
+        "Zee Cinemalu",
+        "Sun TV",
+        "Gemini Movies HD",
+        "Colors",
+        "TV5 News",
+        "NTV",
+        "TV9 Telugu",
+        "T News",
+        "V6 News",
+        "ABN Andhra Jyothi",
+        "Mahaa News",
+        "Bhakti TV",
+        "6TV",
+        "CVR News",
+        "Suvarna TV",
+        "S CHANNEL Gold",
+        "S CHANNEL Telugu",
+        "S CHANNEL Cinemalu",
+        "Chituikamma TV",
+        "Mana Jeevi TV",
+        "GTV",
+        "Shakti TV",
+        "DS9 News"
+      ],
+      "ottCount": 0,
+      "ottApps": [],
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 670
+        }
+      ],
+      "note": "250+ live HD & SD channels via BCN Digital TV",
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 3
+    },
+    {
+      "id": "andirod-ott-30mbps",
+      "type": "combo",
+      "name": "Andirod Box + Ott + 30 Mbps",
+      "speedMbps": 30,
+      "tvChannels": 150,
+      "tvChannelList": [
+        "TV5 News",
+        "NTV",
+        "TV9 Telugu",
+        "T News",
+        "V6 News",
+        "ABN Andhra Jyothi",
+        "Mahaa News",
+        "Bhakti TV",
+        "6TV",
+        "CVR News",
+        "Suvarna TV",
+        "S Channel",
+        "S Gold",
+        "S Movies",
+        "S Cinemalu",
+        "B TV",
+        "Kids TV",
+        "Mana Jeevi TV",
+        "GTV",
+        "Shakti TV",
+        "DS9 News"
+      ],
+      "ottCount": 11,
+      "ottApps": [
+        "ZEE5",
+        "AMAZON PRIME LITE",
+        "SONY LIV",
+        "STAGE",
+        "VR PLAY",
+        "NAMMA FLIX",
+        "TARANG",
+        "DISCOVERY+",
+        "QUIZZOP",
+        "GAMEZOP",
+        "AAO NXT"
+      ],
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 650
+        },
+        {
+          "label": "3 Months",
+          "months": 3,
+          "price": 1940
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 3880
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 7749
+        }
+      ],
+      "note": "You can select Sonyliv, Prime video (1 Device) or Jio Hotstar, Fancode",
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "Andirod-Box-30mbps",
+      "type": "combo",
+      "name": "Andirod Box + 30 Mbps",
+      "speedMbps": 30,
+      "tvChannels": 150,
+      "tvChannelList": [
+        "TV5 News",
+        "NTV",
+        "TV9 Telugu",
+        "T News",
+        "V6 News",
+        "ABN Andhra Jyothi",
+        "Mahaa News",
+        "Bhakti TV",
+        "6TV",
+        "CVR News",
+        "Suvarna TV",
+        "S Channel",
+        "S Gold",
+        "S Movies",
+        "S Cinemalu",
+        "B TV",
+        "Kids TV",
+        "Mana Jeevi TV",
+        "GTV",
+        "Shakti TV",
+        "DS9 News"
+      ],
+      "ottCount": 0,
+      "ottApps": [],
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 500
+        }
+      ],
+      "note": "150+ Live News chanels, religion and local channle's",
+      "category": "basic",
+      "isPopular": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "hn-emax-ott",
+      "type": "combo",
+      "name": "HN Emax + Ott + 40mbps",
+      "speedMbps": 40,
+      "tvChannels": 0,
+      "tvChannelList": [],
+      "ottCount": 18,
+      "ottApps": [
+        "ETV WIN",
+        "SONY LIV",
+        "ZEE5",
+        "JIO HOTSTAR",
+        "SUN NXT",
+        "SHERMAROO ME",
+        "VZY",
+        "HUNGAMA OTT",
+        "AHA TELUGU",
+        "AAO NXT",
+        "Sanskar",
+        "FANCODE",
+        "DISCOVERY+",
+        "Tarang",
+        "AHA-Tamil",
+        "STAGE",
+        "SHORTS TV",
+        "VRPLAY"
+      ],
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 750
+        },
+        {
+          "label": "3 Months",
+          "months": 3,
+          "price": 2249
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 4499
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 8899
+        }
+      ],
+      "note": "You can select Fancode, Prime video (1 Device) or Jio Hotstar",
+      "category": "premium",
+      "isPopular": true,
+      "sortOrder": 4,
+      "speedOptions": [
+        {
+          "speedMbps": 40,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 750
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2249
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 4499
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 8899
+            }
+          ]
+        },
+        {
+          "speedMbps": 60,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 870
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2609
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 5219
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 10339
+            }
+          ]
+        },
+        {
+          "speedMbps": 100,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 970
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2909
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 5819
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 11539
+            }
+          ]
+        },
+        {
+          "speedMbps": 200,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 1070
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 3209
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 6419
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 12739
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hn-master-all-ott-40mbps",
+      "type": "combo",
+      "name": "HN MASTER ALL + Ott + 40mbps",
+      "speedMbps": 40,
+      "tvChannels": 0,
+      "tvChannelList": [],
+      "ottCount": 18,
+      "ottApps": [
+        "AMAZON PRIME LITE",
+        "JIO HOTSTAR",
+        "ZEE5",
+        "AHA TELUGU",
+        "ETV WIN",
+        "SONY LIV",
+        "SUN NXT",
+        "DISCOVERY+",
+        "DISTRO TV",
+        "AHA TAMIL",
+        "NAMMA FLIX",
+        "AAO NXT",
+        "VZY",
+        "STAGE",
+        "VRPLAY",
+        "TARANG",
+        "GAMEZ OP",
+        "QUIZZ OP"
+      ],
+      "pricing": [
+        {
+          "label": "Monthly",
+          "months": 1,
+          "price": 850
+        },
+        {
+          "label": "3 Months",
+          "months": 3,
+          "price": 2499
+        },
+        {
+          "label": "6 Months",
+          "months": 6,
+          "price": 4999
+        },
+        {
+          "label": "12 Months",
+          "months": 12,
+          "price": 9899
+        }
+      ],
+      "note": "Prime Video is only for single screen",
+      "category": "ultra",
+      "isPopular": false,
+      "sortOrder": 5
+    }
+  ]
+}
