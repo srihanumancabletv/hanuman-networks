@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Gift, X } from 'lucide-react'
+import { ArrowDownRight, Gift, X } from 'lucide-react'
 import type { OfferBanner as OfferBannerConfig } from '@/lib/plans'
 import { useLanguage } from './language-provider'
 
@@ -19,7 +19,7 @@ export function OfferBanner({ offerBanner }: OfferBannerProps) {
   return (
     <aside className="offer-banner" aria-label={t.hero.offerAriaLabel}>
       <span className="offer-mark" aria-hidden="true">
-        <Gift className="size-[22px]" />
+        <Gift className="size-5" />
       </span>
       <div className="offer-copy">
         <p className="offer-eyebrow">{offerBanner.eyebrow}</p>
@@ -29,7 +29,7 @@ export function OfferBanner({ offerBanner }: OfferBannerProps) {
       {offerBanner.ctaLabel && (
         <a className="offer-cta" href="#plans">
           {offerBanner.ctaLabel}
-          <span aria-hidden="true">↘</span>
+          <ArrowDownRight aria-hidden="true" className="size-4" />
         </a>
       )}
       <button

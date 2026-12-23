@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ChevronDown, Search, X } from 'lucide-react'
+import { ChevronDown, Layers3, MonitorPlay, Search, Wifi, X } from 'lucide-react'
 import {
   SORT_KEYS,
   getPricing,
@@ -19,7 +19,7 @@ import { PlanDetailDrawer } from './plan-detail-drawer'
 import { useLanguage } from './language-provider'
 
 const TAB_ORDER: PlanType[] = ['ott', 'internet', 'combo']
-const TAB_EMOJI: Record<PlanType, string> = { ott: '📺', internet: '⚡', combo: '🌐' }
+const TAB_ICONS = { ott: MonitorPlay, internet: Wifi, combo: Layers3 } as const
 
 type Selection = { speedIndex: number; pricingIndex: number }
 type DetailState = { planId: string; speedIndex: number; pricingIndex: number }
@@ -118,92 +118,96 @@ export function PlanExplorer({ plans, whatsappNumber, offerBanner }: PlanExplore
       <OfferBanner offerBanner={offerBanner} />
 
       <div className="catalogue-heading">
+        <p className="catalogue-eyebrow">
+          <span className="eyebrow-dot" aria-hidden="true" />
+          {t.hero.sectionDivider}
+        </p>
         <h2 id="plans-title">{t.home.title}</h2>
-        <p className="mt-1.5 text-sm">{t.home.subtitle}</p>
+        <p>{t.home.subtitle}</p>
       </div>
 
-      <div
-        role="tablist"
-        aria-label={t.home.title}
-        onKeyDown={handleTabKeyDown}
-        className="mt-5 flex gap-1.5 rounded-2xl border border-line bg-[#151d35c7] p-1.5"
-      >
-        {TAB_ORDER.map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            id={`plans-tab-${key}`}
-            aria-selected={tab === key}
-            aria-controls="plans-panel"
-            tabIndex={tab === key ? 0 : -1}
-            className="type-tab"
-            onClick={() => setTab(key)}
-          >
-            <span className="type-tab-emoji" aria-hidden="true">
-              {TAB_EMOJI[key]}
-            </span>
-            <span className="type-tab-label">{t.tabs[key]}</span>
-            <span className="tab-count">{counts[key]}</span>
-          </button>
-        ))}
-      </div>
-
-      <div id="plans-panel" role="tabpanel" aria-labelledby={`plans-tab-${tab}`} className="mt-4">
-        <div className="rounded-2xl border border-line bg-white/[.03] p-3">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center">
-            <div className="relative flex-1">
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t.home.searchPlaceholder}
-                aria-label={t.home.searchPlaceholder}
-                autoComplete="off"
-                spellCheck={false}
-                className="h-10 w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-4 text-sm text-ink transition-colors placeholder:text-muted/70 focus:border-blue/70 focus:outline-none"
-              />
-            </div>
-
-            <div className="relative flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 md:w-[216px]">
-              <label htmlFor="plans-sort" className="shrink-0 text-[11px] font-semibold text-muted">
-                {t.home.sortBy}
-              </label>
-              <select
-                id="plans-sort"
-                value={sort}
-                onChange={(event) => setSort(event.target.value as SortKey)}
-                className="min-w-0 flex-1 cursor-pointer appearance-none bg-transparent pr-5 text-[13px] font-semibold text-ink focus:outline-none"
+      <div className="plan-console">
+        <div
+          role="tablist"
+          aria-label={t.home.title}
+          onKeyDown={handleTabKeyDown}
+          className="plan-tabs"
+        >
+          {TAB_ORDER.map((key) => {
+            const Icon = TAB_ICONS[key]
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                id={`plans-tab-${key}`}
+                aria-selected={tab === key}
+                aria-controls="plans-panel"
+                tabIndex={tab === key ? 0 : -1}
+                className="type-tab"
+                onClick={() => setTab(key)}
               >
-                {SORT_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {t.home.sort[key]}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted"
-              />
-            </div>
-          </div>
-          <p className="mt-2 text-xs text-[#c4cbe0]">{t.home.searchHint}</p>
+                <Icon aria-hidden="true" />
+                <span className="type-tab-label">{t.tabs[key]}</span>
+                <span className="tab-count">{counts[key]}</span>
+              </button>
+            )
+          })}
         </div>
 
-        {normalizedQuery && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <p>
-              {visiblePlans.length} {t.home.resultsFor} “{normalizedQuery}”
-            </p>
-            <button
-              type="button"
-              onClick={clearSearch}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-3 py-1 text-[11px] font-semibold text-ink transition-colors hover:border-violet/60 hover:text-white"
+        <div className="plan-controls">
+          <div className="search-field">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t.home.searchPlaceholder}
+              aria-label={t.home.searchPlaceholder}
+              autoComplete="off"
+              spellCheck={false}
+              className="search-input"
+            />
+            {query && (
+              <button
+                type="button"
+                className="search-clear"
+                aria-label={t.home.clearSearch}
+                onClick={clearSearch}
+              >
+                <X aria-hidden="true" className="size-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="sort-field">
+            <label htmlFor="plans-sort">{t.home.sortBy}</label>
+            <select
+              id="plans-sort"
+              value={sort}
+              onChange={(event) => setSort(event.target.value as SortKey)}
             >
+              {SORT_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {t.home.sort[key]}
+                </option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </div>
+        </div>
+
+        <p className="plan-hint">{t.home.searchHint}</p>
+      </div>
+
+      <div id="plans-panel" role="tabpanel" aria-labelledby={`plans-tab-${tab}`} className="plans-panel">
+        {normalizedQuery && (
+          <div className="results-row">
+            <p>
+              {visiblePlans.length}{' '}
+              {visiblePlans.length === 1 ? t.home.resultFor : t.home.resultsFor} “{normalizedQuery}”
+            </p>
+            <button type="button" onClick={clearSearch} className="results-clear">
               <X aria-hidden="true" className="size-3.5" />
               {t.home.clearSearch}
             </button>
@@ -211,7 +215,7 @@ export function PlanExplorer({ plans, whatsappNumber, offerBanner }: PlanExplore
         )}
 
         {visiblePlans.length > 0 ? (
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="plans-grid">
             {visiblePlans.map((plan) => {
               const selection = resolveSelection(plan, selections)
               return (
@@ -234,20 +238,16 @@ export function PlanExplorer({ plans, whatsappNumber, offerBanner }: PlanExplore
             })}
           </div>
         ) : (
-          <div className="mt-4 rounded-2xl border border-line bg-white/[.03] px-6 py-10 text-center">
-            <p className="text-base font-semibold text-ink">
+          <div className="plans-empty">
+            <p className="plans-empty-title">
               {normalizedQuery ? t.home.noSearchResults : t.common.noPlans}
             </p>
-            <p className="mx-auto mt-1.5 max-w-sm text-[13px] text-muted">
+            <p className="plans-empty-desc">
               {normalizedQuery ? t.home.noSearchResultsHint : t.common.noPlansDesc}
             </p>
             {normalizedQuery && (
-              <button
-                type="button"
-                onClick={clearSearch}
-                className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-4 py-1.5 text-[12px] font-semibold text-ink transition-colors hover:border-violet/60 hover:text-white"
-              >
-                <X aria-hidden="true" className="size-3.5" />
+              <button type="button" onClick={clearSearch} className="btn btn-ghost plans-empty-btn">
+                <X aria-hidden="true" className="size-4" />
                 {t.home.clearSearch}
               </button>
             )}

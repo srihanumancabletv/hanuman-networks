@@ -1,7 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import {
+  CalendarDays,
+  CheckCircle2,
+  Gauge,
+  Layers3,
+  MessageCircle,
+  MonitorPlay,
+  Star,
+  TriangleAlert,
+  Tv,
+  Wifi,
+  X,
+} from 'lucide-react'
 import {
   formatINR,
   getPlanName,
@@ -13,7 +25,7 @@ import { buildOrderMessage, buildWhatsAppUrl } from '@/lib/whatsapp'
 import { AppIcon } from './app-icon'
 import { useLanguage } from './language-provider'
 
-const TYPE_EMOJI = { ott: '📺', internet: '⚡', combo: '🌐' } as const
+const TYPE_ICONS = { ott: MonitorPlay, internet: Wifi, combo: Layers3 } as const
 const MOBILE_PATTERN = /^\d{10}$/
 const SUCCESS_CLOSE_DELAY = 1800
 
@@ -41,6 +53,7 @@ export function PlanDetailDrawer({
   const name = getPlanName(plan, speedIndex)
   const ottApps = plan.ottApps ?? []
   const tvChannels = plan.tvChannelList ?? []
+  const TypeIcon = TYPE_ICONS[plan.type]
 
   const [pricingIndex, setPricingIndex] = useState(() =>
     Math.min(Math.max(initialPricingIndex, 0), pricing.length - 1),
@@ -49,7 +62,7 @@ export function PlanDetailDrawer({
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
 
-  const panelRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
@@ -151,131 +164,124 @@ export function PlanDetailDrawer({
   }
 
   return (
-    <div className="fixed inset-0 z-[120]">
+    <div className="detail-layer">
       <button
         type="button"
         tabIndex={-1}
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full cursor-default bg-[#05000f]/70 backdrop-blur-sm"
+        className="detail-scrim"
         onClick={onClose}
       />
 
-      <div
+      <section
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="plan-detail-title"
-        className="absolute inset-x-0 bottom-0 top-[68px] flex flex-col overflow-hidden rounded-t-2xl bg-surface shadow-[0_-20px_60px_rgba(5,0,15,.55)] md:top-[72px]"
+        className="detail-panel"
       >
-        <button
-          ref={closeButtonRef}
-          type="button"
-          className="drawer-close"
-          aria-label={t.common.close}
-          onClick={onClose}
-        >
-          <X aria-hidden="true" className="size-4" />
-        </button>
+        <header className="detail-topbar">
+          <span className="detail-kicker">
+            <TypeIcon aria-hidden="true" />
+            {t.plan.type[plan.type]}
+          </span>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="detail-close"
+            aria-label={t.common.close}
+            onClick={onClose}
+          >
+            <X aria-hidden="true" className="size-5" />
+          </button>
+        </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8 pt-5 sm:px-6">
-          <div className="mx-auto w-full max-w-[600px]">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="pill pill-type">
-                <span aria-hidden="true">{TYPE_EMOJI[plan.type]}</span>
-                {t.plan.type[plan.type]}
-              </span>
-              <span className="pill pill-category">{t.plan.category[plan.category]}</span>
+        <div className="detail-scroll">
+          <div className="detail-body">
+            <div className="detail-badges">
+              <span className="badge">{t.plan.category[plan.category]}</span>
               {plan.isPopular && (
-                <span className="pill pill-popular">
-                  <span aria-hidden="true">⭐</span>
+                <span className="badge badge-amber">
+                  <Star aria-hidden="true" fill="currentColor" />
                   {t.common.popular}
                 </span>
               )}
             </div>
 
-            <h2
-              id="plan-detail-title"
-              className="mt-3 text-[24px] font-extrabold leading-tight tracking-[-.03em] text-ink"
-            >
+            <h2 id="plan-detail-title" className="detail-title">
               {name}
             </h2>
 
-            <p className="mt-2 flex flex-wrap items-baseline gap-2">
-              <span className="text-[34px] font-extrabold leading-none tracking-[-.03em] text-[#91a7ff]">
-                ₹{formatINR(activePricing.price)}
-              </span>
-              <span className="text-[13px] text-muted">· {activePricing.label}</span>
+            <p className="detail-price-row">
+              <span className="detail-price">₹{formatINR(activePricing.price)}</span>
+              <span className="detail-period">/ {activePricing.label}</span>
             </p>
 
             {pricing.length > 1 && (
-              <div
-                className="mt-5 grid grid-cols-2 gap-2 sm:grid-flow-col sm:auto-cols-fr"
-                role="group"
-                aria-label={t.plan.validity}
-              >
+              <div className="detail-options" role="group" aria-label={t.plan.validity}>
                 {pricing.map((option, index) => (
                   <button
                     key={option.label}
                     type="button"
-                    className="price-option"
+                    className="detail-option"
                     aria-pressed={index === pricingIndex}
                     onClick={() => setPricingIndex(index)}
                   >
-                    <span className="price-option-label">{option.label}</span>
-                    <span className="price-option-price">₹{formatINR(option.price)}</span>
+                    <span className="detail-option-label">{option.label}</span>
+                    <span className="detail-option-price">₹{formatINR(option.price)}</span>
                   </button>
                 ))}
               </div>
             )}
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="detail-meta">
               <span className="meta-chip">
-                <span aria-hidden="true">📅</span>
+                <CalendarDays aria-hidden="true" />
                 {activePricing.label}
               </span>
-              {speedMbps !== null && (
+              {(plan.tvChannels ?? tvChannels.length) > 0 && (
                 <span className="meta-chip">
-                  <span aria-hidden="true">⚡</span>
-                  {speedMbps} {t.common.mbps}
+                  <Tv aria-hidden="true" />
+                  {plan.tvChannels ?? tvChannels.length}+ {t.common.tvChannels}
                 </span>
               )}
-              {plan.type === 'combo' && plan.tvChannels != null && (
+              {ottApps.length > 0 && (
                 <span className="meta-chip">
-                  <span aria-hidden="true">📺</span>
-                  {plan.tvChannels}+ {t.common.tvChannels}
+                  <MonitorPlay aria-hidden="true" />
+                  {plan.ottCount ?? ottApps.length} {t.common.ottApps}
                 </span>
               )}
             </div>
 
             {speedMbps !== null && (
-              <div className="mt-5 rounded-xl border border-line bg-white/[.03] px-4 py-3.5">
-                <p className="card-label">{t.common.speed}</p>
-                <p className="mt-2 flex items-baseline gap-2">
-                  <span className="text-[34px] font-extrabold leading-none tracking-[-.03em] text-[#91a7ff]">
+              <div className="detail-speed-card">
+                <div>
+                  <p className="detail-speed-label">{t.common.speed}</p>
+                  <p className="detail-speed-value">
                     {speedMbps}
-                  </span>
-                  <span className="text-[13px] font-semibold text-muted">{t.common.mbps}</span>
-                </p>
+                    <span>{t.common.mbps}</span>
+                  </p>
+                </div>
+                <Gauge aria-hidden="true" className="detail-speed-icon" />
               </div>
             )}
 
             {tvChannels.length > 0 && (
-              <div className="mt-6">
-                <p className="drawer-label">
+              <div className="detail-section">
+                <h3 className="detail-section-title">
+                  <Tv aria-hidden="true" />
                   {t.common.tvChannels} — {plan.tvChannels ?? tvChannels.length}
-                </p>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                </h3>
+                <div className="detail-chip-grid">
                   {tvChannels.map((channel) => (
-                    <div key={channel} className="drawer-chip">
-                      <span aria-hidden="true" className="text-[13px]">
-                        📺
-                      </span>
-                      <span className="truncate">{channel}</span>
+                    <div key={channel} className="detail-chip">
+                      <Tv aria-hidden="true" />
+                      <span>{channel}</span>
                     </div>
                   ))}
                 </div>
                 {(plan.tvChannels ?? 0) > tvChannels.length && (
-                  <p className="mt-2 text-[11px] text-muted">
+                  <p className="detail-more">
                     {t.common.more.replace('{{count}}', String((plan.tvChannels ?? 0) - tvChannels.length))}{' '}
                     {t.common.channels}
                   </p>
@@ -284,15 +290,16 @@ export function PlanDetailDrawer({
             )}
 
             {ottApps.length > 0 && (
-              <div className="mt-6">
-                <p className="drawer-label">
+              <div className="detail-section">
+                <h3 className="detail-section-title">
+                  <MonitorPlay aria-hidden="true" />
                   {t.common.ottApps} — {plan.ottCount ?? ottApps.length}
-                </p>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                </h3>
+                <div className="detail-chip-grid">
                   {ottApps.map((app) => (
-                    <div key={app} className="drawer-chip">
-                      <AppIcon name={app} size={24} />
-                      <span className="truncate">{app}</span>
+                    <div key={app} className="detail-chip">
+                      <AppIcon name={app} size={22} />
+                      <span>{app}</span>
                     </div>
                   ))}
                 </div>
@@ -300,30 +307,23 @@ export function PlanDetailDrawer({
             )}
 
             {plan.note && (
-              <div className="note-box mt-5">
-                <span aria-hidden="true">⚠️</span>
+              <div className="note-box">
+                <TriangleAlert aria-hidden="true" className="size-4" />
                 <p>{plan.note}</p>
               </div>
             )}
 
-            <div className="mt-7 border-t border-line pt-6">
-              <h3 className="text-[20px] font-bold tracking-[-.02em] text-ink">{t.inquiry.title}</h3>
+            <div className="inquiry-card">
+              <h3 className="inquiry-title">{t.inquiry.title}</h3>
 
               {status === 'sent' ? (
-                <div
-                  role="status"
-                  className="mt-4 rounded-2xl border border-line bg-white/[.03] px-5 py-7 text-center"
-                >
-                  <p className="text-3xl" aria-hidden="true">
-                    ✅
-                  </p>
-                  <p className="mt-2 text-base font-bold text-ink">{t.inquiry.successTitle}</p>
-                  <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-muted">
-                    {t.inquiry.successDesc}
-                  </p>
+                <div role="status" className="inquiry-success">
+                  <CheckCircle2 aria-hidden="true" className="inquiry-success-icon" />
+                  <p className="inquiry-success-title">{t.inquiry.successTitle}</p>
+                  <p className="inquiry-success-desc">{t.inquiry.successDesc}</p>
                 </div>
               ) : (
-                <form className="mt-4 flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+                <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
                   <div>
                     <label htmlFor="inquiry-name" className="field-label">
                       {t.inquiry.name}
@@ -394,7 +394,8 @@ export function PlanDetailDrawer({
                     )}
                   </div>
 
-                  <button type="submit" className="wa-button mt-1" disabled={status === 'sending'}>
+                  <button type="submit" className="wa-button" disabled={status === 'sending'}>
+                    <MessageCircle aria-hidden="true" className="size-4" />
                     {status === 'sending' ? t.inquiry.submitting : t.inquiry.submit}
                   </button>
                 </form>
@@ -402,7 +403,7 @@ export function PlanDetailDrawer({
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

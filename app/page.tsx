@@ -20,7 +20,7 @@ export default async function Page() {
           <Hero whatsappNumber={whatsappNumber} />
           <PlanExplorer plans={plans} whatsappNumber={whatsappNumber} offerBanner={offerBanner} />
         </main>
-        <SiteFooter />
+        <SiteFooter whatsappNumber={whatsappNumber} />
       </div>
     </LanguageProvider>
   )

@@ -1,6 +1,16 @@
 'use client'
 
 import {
+  ArrowRight,
+  Gauge,
+  Layers3,
+  MonitorPlay,
+  Star,
+  TriangleAlert,
+  Tv,
+  Wifi,
+} from 'lucide-react'
+import {
   formatINR,
   getPlanName,
   getPricing,
@@ -14,7 +24,7 @@ import { useLanguage } from './language-provider'
 const PREVIEW_APPS = 4
 const PREVIEW_CHANNELS = 4
 
-const TYPE_EMOJI = { ott: '📺', internet: '⚡', combo: '🌐' } as const
+const TYPE_ICONS = { ott: MonitorPlay, internet: Wifi, combo: Layers3 } as const
 
 type PlanCardProps = {
   plan: Plan
@@ -43,95 +53,119 @@ export function PlanCard({
   const name = getPlanName(plan, speedIndex)
   const ottApps = plan.ottApps ?? []
   const tvChannels = plan.tvChannelList ?? []
+  const TypeIcon = TYPE_ICONS[plan.type]
+  const showOptions = speedOptions.length > 1 || pricing.length > 1
 
   return (
     <article className="plan-card" data-popular={plan.isPopular}>
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="text-[16px] font-bold leading-snug tracking-[-.015em] text-ink">{name}</h3>
-        <span className="pill pill-category shrink-0">{t.plan.category[plan.category]}</span>
-      </div>
-
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        <span className="pill pill-type">
-          <span aria-hidden="true">{TYPE_EMOJI[plan.type]}</span>
+      <div className="plan-card-top">
+        <span className="plan-type">
+          <TypeIcon aria-hidden="true" />
           {t.plan.type[plan.type]}
         </span>
+        <span className="plan-category">{t.plan.category[plan.category]}</span>
+      </div>
+
+      <div className="plan-heading-row">
+        <h3 className="plan-name">{name}</h3>
         {plan.isPopular && (
-          <span className="pill pill-popular">
-            <span aria-hidden="true">⭐</span>
+          <span className="plan-popular">
+            <Star aria-hidden="true" />
             {t.common.popular}
           </span>
         )}
       </div>
 
-      {speedOptions.length > 1 && (
-        <div className="variant-row mt-3.5" role="group" aria-label={t.plan.speed}>
-          {speedOptions.map((option, index) => (
-            <button
-              key={option.speedMbps}
-              type="button"
-              className="variant-tab"
-              aria-pressed={index === speedIndex}
-              title={`${option.speedMbps} ${t.common.mbps} — ₹${formatINR(option.pricing[0].price)}`}
-              onClick={() => onSpeedChange(index)}
-            >
-              {option.speedMbps} MBPS
-            </button>
-          ))}
+      {showOptions && (
+        <div className="plan-options">
+          {speedOptions.length > 1 && (
+            <div className="plan-option-group" role="group" aria-label={t.plan.speed}>
+              {speedOptions.map((option, index) => (
+                <button
+                  key={option.speedMbps}
+                  type="button"
+                  className="plan-option"
+                  aria-pressed={index === speedIndex}
+                  title={`${option.speedMbps} ${t.common.mbps} — ₹${formatINR(option.pricing[0].price)}`}
+                  onClick={() => onSpeedChange(index)}
+                >
+                  {option.speedMbps} {t.common.mbps}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {pricing.length > 1 && (
+            <div className="plan-option-group" role="group" aria-label={t.plan.validity}>
+              {pricing.map((option, index) => (
+                <button
+                  key={option.label}
+                  type="button"
+                  className="plan-option"
+                  aria-pressed={index === activePricingIndex}
+                  title={`${option.label} — ₹${formatINR(option.price)}`}
+                  onClick={() => onPricingChange(index)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      {pricing.length > 1 && (
-        <div
-          className={`${speedOptions.length > 1 ? 'mt-1.5' : 'mt-3.5'} variant-row`}
-          role="group"
-          aria-label={t.plan.validity}
-        >
-          {pricing.map((option, index) => (
-            <button
-              key={option.label}
-              type="button"
-              className="variant-tab"
-              aria-pressed={index === activePricingIndex}
-              title={`${option.label} — ₹${formatINR(option.price)}`}
-              onClick={() => onPricingChange(index)}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-3.5">
-        <p className="price">₹{formatINR(activePricing.price)}</p>
-        <p className="mt-1 text-[11px] text-muted">{activePricing.label}</p>
+      <div className="plan-price-block">
+        <span className="plan-currency">₹</span>
+        <span className="plan-price">{formatINR(activePricing.price)}</span>
+        <span className="plan-period">/ {activePricing.label}</span>
       </div>
 
-      {speedMbps !== null && (
-        <div className="speed-box mt-3.5">
-          <span className="text-[14px] font-bold text-[#91a7ff]">
-            {speedMbps} {t.common.mbps}
-          </span>
-          <span className="text-[11px] text-muted">{t.common.speed}</span>
+      {(speedMbps !== null || tvChannels.length > 0) && (
+        <div className="plan-metrics">
+          {speedMbps !== null && (
+            <div className="plan-metric">
+              <span className="plan-metric-label">
+                <Gauge aria-hidden="true" />
+                {t.common.speed}
+              </span>
+              <span className="plan-metric-value">
+                {speedMbps}
+                <small>{t.common.mbps}</small>
+              </span>
+            </div>
+          )}
+
+          {tvChannels.length > 0 && (
+            <div className="plan-metric">
+              <span className="plan-metric-label">
+                <Tv aria-hidden="true" />
+                {t.common.tvChannels}
+              </span>
+              <span className="plan-metric-value">
+                {plan.tvChannels ?? tvChannels.length}
+                <small>{t.common.channels}</small>
+              </span>
+            </div>
+          )}
         </div>
       )}
 
       {tvChannels.length > 0 && (
-        <div className="mt-4">
-          <p className="card-label flex items-center gap-1.5">
-            <span aria-hidden="true">📺</span>
-            {t.common.tvChannels}
+        <div className="plan-feature">
+          <p className="plan-feature-label">
+            <Tv aria-hidden="true" />
+            {t.common.tvChannelList}
           </p>
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
+          <div className="plan-chip-grid">
             {tvChannels.slice(0, PREVIEW_CHANNELS).map((channel) => (
-              <div key={channel} className="channel-chip">
-                <span aria-hidden="true">📺</span>
-                <span className="truncate">{channel}</span>
+              <div key={channel} className="plan-chip">
+                <Tv aria-hidden="true" />
+                <span className="plan-chip-name">{channel}</span>
               </div>
             ))}
           </div>
           {tvChannels.length > PREVIEW_CHANNELS && (
-            <p className="mt-1.5 text-[11px] font-semibold text-[#8296ff]">
+            <p className="plan-more">
               {t.common.more.replace('{{count}}', String(tvChannels.length - PREVIEW_CHANNELS))}
             </p>
           )}
@@ -139,18 +173,21 @@ export function PlanCard({
       )}
 
       {ottApps.length > 0 && (
-        <div className="mt-4">
-          <p className="card-label">{t.common.ottApps}</p>
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
+        <div className="plan-feature">
+          <p className="plan-feature-label">
+            <MonitorPlay aria-hidden="true" />
+            {t.common.ottApps}
+          </p>
+          <div className="plan-chip-grid">
             {ottApps.slice(0, PREVIEW_APPS).map((app) => (
-              <div key={app} className="app-chip">
+              <div key={app} className="plan-chip">
                 <AppIcon name={app} size={18} />
-                <span className="app-chip-name">{app}</span>
+                <span className="plan-chip-name">{app}</span>
               </div>
             ))}
           </div>
           {ottApps.length > PREVIEW_APPS && (
-            <p className="mt-1.5 text-[11px] font-semibold text-[#8296ff]">
+            <p className="plan-more">
               {t.common.more.replace('{{count}}', String(ottApps.length - PREVIEW_APPS))}
             </p>
           )}
@@ -158,12 +195,16 @@ export function PlanCard({
       )}
 
       {plan.note && (
-        <p className="mt-3 text-[11px] font-medium italic leading-relaxed text-[#e2a75b]">{plan.note}</p>
+        <p className="plan-note">
+          <TriangleAlert aria-hidden="true" />
+          <span>{plan.note}</span>
+        </p>
       )}
 
-      <div className="mt-auto pt-5">
-        <button type="button" className="view-btn" aria-haspopup="dialog" onClick={onViewDetails}>
+      <div className="plan-actions">
+        <button type="button" className="plan-cta" aria-haspopup="dialog" onClick={onViewDetails}>
           {t.common.viewDetails}
+          <ArrowRight aria-hidden="true" />
         </button>
       </div>
     </article>

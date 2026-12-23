@@ -1,11 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Noto_Sans_Telugu } from 'next/font/google'
+import { Manrope, Noto_Sans_Telugu } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-manrope',
   display: 'swap',
 })
 
@@ -16,9 +16,9 @@ const telugu = Noto_Sans_Telugu({
 })
 
 export const metadata: Metadata = {
-  title: 'Hanuman Networks - Internet & Entertainment, Your Way',
+  title: 'Hanuman Networks — Internet, Cable TV & OTT, Without the Buffer',
   description:
-    'Cable TV, Internet & OTT plans from Hanuman Networks. Pick the plan that fits your family — internet, OTT apps and cable TV, all in one place.',
+    'Cable TV, high-speed internet and OTT plans from Hanuman Networks. Compare every plan, pick what fits your family and enquire on WhatsApp in seconds.',
   generator: 'v0.app',
   icons: {
     icon: [{ url: '/logo.png', type: 'image/png' }],
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'dark',
-  themeColor: '#0b1020',
+  themeColor: '#07100f',
 }
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-background ${inter.variable} ${telugu.variable}`}>
+    <html lang="en" className={`bg-background ${manrope.variable} ${telugu.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

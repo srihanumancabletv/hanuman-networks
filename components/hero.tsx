@@ -1,6 +1,8 @@
 'use client'
 
+import { ArrowDownRight, ArrowUpRight, BadgeCheck, ReceiptText, ShieldCheck } from 'lucide-react'
 import { useLanguage } from './language-provider'
+import { SignalScene } from './signal-scene'
 
 type HeroProps = {
   whatsappNumber: string
@@ -10,77 +12,54 @@ export function Hero({ whatsappNumber }: HeroProps) {
   const { t } = useLanguage()
 
   return (
-    <>
-      <section className="hero-section" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="eyebrow-rule" aria-hidden="true" />
-            {t.hero.eyebrow}
-          </p>
-          <h1 id="hero-title">
-            {t.hero.titleLine1}
-            <br />
-            <span>{t.hero.titleLine2} </span>
-            <em>{t.hero.titleAccent}</em>
-          </h1>
-          <p className="hero-description">{t.hero.description}</p>
-          <div className="hero-actions">
-            <a className="button-primary" href="#plans">
-              {t.hero.findPlan}
-              <span aria-hidden="true">↘</span>
-            </a>
-            <a
-              className="button-secondary"
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.hero.talkToTeam}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <p className="hero-footnote">
-            <span className="hero-footnote-line" aria-hidden="true" />
-            {t.hero.footnote}
-          </p>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow">
+          <span className="eyebrow-dot" aria-hidden="true" />
+          {t.hero.eyebrow}
+        </p>
+
+        <h1 id="hero-title" className="hero-title">
+          <span>{t.hero.titleLine1}</span>
+          <span className="hero-title-muted">{t.hero.titleLine2}</span>
+          <span className="hero-title-accent">{t.hero.titleAccent}</span>
+        </h1>
+
+        <p className="hero-description">{t.hero.description}</p>
+
+        <div className="hero-actions">
+          <a className="btn btn-primary" href="#plans">
+            {t.hero.findPlan}
+            <ArrowDownRight aria-hidden="true" className="size-4" />
+          </a>
+          <a
+            className="btn btn-ghost"
+            href={`https://wa.me/${whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.hero.talkToTeam}
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
         </div>
 
-        <div className="signal-art" aria-hidden="true">
-          <span className="signal-orbit orbit-one" />
-          <span className="signal-orbit orbit-two" />
-          <span className="signal-orbit orbit-three" />
-          <span className="spectrum-line" />
-          <div className="signal-core">
-            <span>HN</span>
-          </div>
-          <div className="signal-label label-top">
-            <span className="signal-led" />
-            {t.hero.connected}
-            <b>01</b>
-          </div>
-          <div className="signal-label label-bottom">
-            <span className="signal-bars">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            {t.hero.signalCaption}
-          </div>
-        </div>
-
-        <div className="hero-index" aria-hidden="true">
-          01
-          <span />
-          {t.hero.indexLabel}
-        </div>
-      </section>
-
-      <div className="section-divider" aria-hidden="true">
-        <span>{t.hero.sectionDivider}</span>
-        <span className="divider-line" />
-        <span className="divider-number">01 / 03</span>
+        <ul className="hero-benefits" aria-label={t.hero.footnote}>
+          <li>
+            <ShieldCheck aria-hidden="true" />
+            {t.hero.benefitLocal}
+          </li>
+          <li>
+            <ReceiptText aria-hidden="true" />
+            {t.hero.benefitOneBill}
+          </li>
+          <li>
+            <BadgeCheck aria-hidden="true" />
+            {t.hero.benefitSimple}
+          </li>
+        </ul>
       </div>
-    </>
+
+      <SignalScene />
+    </section>
   )
 }
