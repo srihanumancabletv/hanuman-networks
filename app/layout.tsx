@@ -16,7 +16,7 @@ const telugu = Noto_Sans_Telugu({
 })
 
 export const metadata: Metadata = {
-  title: 'Hanuman Networks — Internet, Cable TV & OTT, Without the Buffer',
+  title: 'Hanuman Networks — Internet, Cable TV & OTT, One Bill',
   description:
     'Cable TV, high-speed internet and OTT plans from Hanuman Networks. Compare every plan, pick what fits your family and enquire on WhatsApp in seconds.',
   generator: 'v0.app',

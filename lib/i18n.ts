@@ -97,9 +97,9 @@ const en = {
   },
   hero: {
     eyebrow: 'INTERNET · ENTERTAINMENT · YOUR WAY',
-    titleLine1: 'Your world,',
-    titleLine2: 'without the',
-    titleAccent: 'buffer.',
+    titleLine1: 'Internet.',
+    titleLine2: 'Cable TV.',
+    titleAccent: 'One bill.',
     description:
       'One place for the connection you need and the entertainment you love. Find a plan that fits your home, your habits, and your budget.',
     findPlan: 'Find your plan',
@@ -218,9 +218,9 @@ const te: Dictionary = {
   },
   hero: {
     eyebrow: 'ఇంటర్నెట్ · వినోదం · మీకు నచ్చిన విధంగా',
-    titleLine1: 'మీ ప్రపంచం,',
-    titleLine2: 'ఇకపై',
-    titleAccent: 'బఫరింగ్ లేకుండా.',
+    titleLine1: 'ఇంటర్నెట్.',
+    titleLine2: 'కేబుల్ టీవీ.',
+    titleAccent: 'ఒకే బిల్లు.',
     description:
       'మీకు అవసరమైన కనెక్షన్, మీరు ఇష్టపడే వినోదం — అన్నీ ఒకే చోట. మీ ఇల్లు, అలవాట్లు, బడ్జెట్‌కు సరిపోయే ప్లాన్‌ను ఎంచుకోండి.',
     findPlan: 'మీ ప్లాన్‌ను ఎంచుకోండి',
