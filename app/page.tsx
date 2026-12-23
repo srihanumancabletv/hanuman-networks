@@ -1,3 +1,4 @@
+import { CatalogueAutoRefresh } from '@/components/catalogue-auto-refresh'
 import { Hero } from '@/components/hero'
 import { LanguageProvider } from '@/components/language-provider'
 import { PlanExplorer } from '@/components/plan-explorer'
@@ -5,11 +6,14 @@ import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { getCatalogue } from '@/lib/catalogue'
 
+export const revalidate = 30
+
 export default async function Page() {
   const { plans, whatsappNumber, offerBanner } = await getCatalogue()
 
   return (
     <LanguageProvider>
+      <CatalogueAutoRefresh />
       <div className="app-shell" id="top">
         <SiteHeader whatsappNumber={whatsappNumber} />
         <main className="page-main">

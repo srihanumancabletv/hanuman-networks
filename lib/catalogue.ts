@@ -13,7 +13,7 @@ import type {
 export const CATALOGUE_GIST_URL =
   'https://gist.githubusercontent.com/srihanumancabletv/2a0c27076959cc3ca9b17b4e80807bdd/raw/gistfile1.txt'
 
-const REVALIDATE_SECONDS = 300
+const REVALIDATE_SECONDS = 30
 const MAX_PLANS = 200
 const MAX_STRING_ARRAY_ITEMS = 300
 const WHATSAPP_PATTERN = /^\d{10,15}$/
