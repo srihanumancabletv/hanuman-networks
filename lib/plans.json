@@ -407,6 +407,58 @@
           "price": 670
         }
       ],
+      "speedOptions": [
+        {
+          "speedMbps": 30,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 670
+            }
+          ]
+        },
+        {
+          "speedMbps": 40,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 770
+            }
+          ]
+        },
+        {
+          "speedMbps": 60,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 890
+            }
+          ]
+        },
+        {
+          "speedMbps": 100,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 990
+            }
+          ]
+        },
+        {
+          "speedMbps": 200,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 1090
+            }
+          ]
+        }
+      ],
       "note": "250+ live HD & SD channels via BCN Digital TV",
       "category": "basic",
       "isPopular": false,
@@ -477,6 +529,133 @@
           "price": 7749
         }
       ],
+      "speedOptions": [
+        {
+          "speedMbps": 30,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 650
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 1940
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 3880
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 7749
+            }
+          ]
+        },
+        {
+          "speedMbps": 40,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 750
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2240
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 4480
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 8949
+            }
+          ]
+        },
+        {
+          "speedMbps": 60,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 870
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2600
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 5200
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 10389
+            }
+          ]
+        },
+        {
+          "speedMbps": 100,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 970
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2900
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 5800
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 11589
+            }
+          ]
+        },
+        {
+          "speedMbps": 200,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 1070
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 3200
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 6400
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 12789
+            }
+          ]
+        }
+      ],
       "note": "You can select Sonyliv, Prime video (1 Device) or Jio Hotstar, Fancode",
       "category": "basic",
       "isPopular": false,
@@ -518,6 +697,58 @@
           "label": "Monthly",
           "months": 1,
           "price": 500
+        }
+      ],
+      "speedOptions": [
+        {
+          "speedMbps": 30,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 500
+            }
+          ]
+        },
+        {
+          "speedMbps": 40,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 600
+            }
+          ]
+        },
+        {
+          "speedMbps": 60,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 720
+            }
+          ]
+        },
+        {
+          "speedMbps": 100,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 820
+            }
+          ]
+        },
+        {
+          "speedMbps": 200,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 920
+            }
+          ]
         }
       ],
       "note": "150+ Live News chanels, religion and local channle's",
@@ -730,6 +961,108 @@
           "label": "12 Months",
           "months": 12,
           "price": 9899
+        }
+      ],
+      "speedOptions": [
+        {
+          "speedMbps": 40,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 850
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2499
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 4999
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 9899
+            }
+          ]
+        },
+        {
+          "speedMbps": 60,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 970
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 2859
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 5719
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 11339
+            }
+          ]
+        },
+        {
+          "speedMbps": 100,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 1070
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 3159
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 6319
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 12539
+            }
+          ]
+        },
+        {
+          "speedMbps": 200,
+          "pricing": [
+            {
+              "label": "Monthly",
+              "months": 1,
+              "price": 1170
+            },
+            {
+              "label": "3 Months",
+              "months": 3,
+              "price": 3459
+            },
+            {
+              "label": "6 Months",
+              "months": 6,
+              "price": 6919
+            },
+            {
+              "label": "12 Months",
+              "months": 12,
+              "price": 13739
+            }
+          ]
         }
       ],
       "note": "Prime Video is only for single screen",
