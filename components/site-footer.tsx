@@ -17,7 +17,7 @@ export function SiteFooter({ whatsappNumber }: SiteFooterProps) {
         <div className="footer-main">
           <a className="footer-brand" href="#top">
             <span className="brand-seal brand-seal-small" aria-hidden="true">
-              <img src="/logo.png" alt="" width={48} height={36} />
+              <img src="/logo.png" alt="" width={38} height={38} />
             </span>
             <span className="footer-brand-copy">
               <span className="footer-brand-name">Hanuman Networks</span>

@@ -21,8 +21,13 @@ export const metadata: Metadata = {
     'Cable TV, high-speed internet and OTT plans from Hanuman Networks. Compare every plan, pick what fits your family and enquire on WhatsApp in seconds.',
   generator: 'v0.app',
   icons: {
-    icon: [{ url: '/logo.png', type: 'image/png' }],
-    apple: '/logo.png',
+    icon: [
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-dark-32x32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon-48x48.png',
   },
 }
 

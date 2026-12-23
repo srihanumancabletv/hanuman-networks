@@ -15,7 +15,7 @@ export function SiteHeader({ whatsappNumber }: SiteHeaderProps) {
       <div className="header-inner">
         <a className="brand-lockup" href="#top" aria-label="Hanuman Networks — home">
           <span className="brand-seal" aria-hidden="true">
-            <img src="/logo.png" alt="" width={62} height={47} />
+            <img src="/logo.png" alt="" width={44} height={44} />
           </span>
           <span className="brand-copy">
             <span className="brand-name">Hanuman Networks</span>
