@@ -1,4 +1,5 @@
 import rawFallbackCatalogue from './plans.json'
+import { parseJsonWithRepair } from './catalogue-repair'
 import type {
   Catalogue,
   OfferBanner,
@@ -74,6 +75,16 @@ function parseStringArray(value: unknown, maxItemLength: number): string[] | und
   return value as string[]
 }
 
+/** Fixes recurring typos in human-readable catalogue text without touching ids. */
+function fixCatalogueTypo(text: string): string {
+  return text
+    .replace(/\bOtt\b/gi, 'OTT')
+    .replace(/\bAndirod\b/gi, 'Android')
+    .replace(/\bSHERMAROO\b/gi, 'SHEMAROO')
+    .replace(/\bAHA-Tamil\b/gi, 'AHA TAMIL')
+    .replace(/Live News chanels, religion and local channle's/gi, 'live news channels, religious and local channels')
+}
+
 function parsePlan(value: unknown): Plan | null {
   if (!isRecord(value)) return null
 
@@ -130,20 +141,23 @@ function parsePlan(value: unknown): Plan | null {
   const plan: Plan = {
     id,
     type: type as PlanType,
-    name,
+    name: fixCatalogueTypo(name),
     category: category as PlanCategory,
     isPopular,
     sortOrder,
     pricing: parsedPricing,
   }
 
-  if (ottCount !== undefined) plan.ottCount = ottCount as number
+  // The listed apps are the source of truth so a stale ottCount never shows a wrong total.
+  const effectiveOttCount =
+    parsedOttApps && parsedOttApps.length > 0 ? parsedOttApps.length : (ottCount as number | undefined)
+  if (effectiveOttCount !== undefined) plan.ottCount = effectiveOttCount
   if (parsedSpeedOptions !== undefined) plan.speedOptions = parsedSpeedOptions
   if (speedMbps !== undefined) plan.speedMbps = speedMbps
   if (tvChannels !== undefined) plan.tvChannels = tvChannels as number | null
-  if (parsedChannelList !== undefined) plan.tvChannelList = parsedChannelList
-  if (parsedOttApps !== undefined) plan.ottApps = parsedOttApps
-  if (note !== undefined) plan.note = note
+  if (parsedChannelList !== undefined) plan.tvChannelList = parsedChannelList.map(fixCatalogueTypo)
+  if (parsedOttApps !== undefined) plan.ottApps = parsedOttApps.map(fixCatalogueTypo)
+  if (note !== undefined) plan.note = fixCatalogueTypo(note)
 
   return plan
 }
@@ -205,12 +219,15 @@ function loadFallbackCatalogue(): Catalogue {
 const FALLBACK_CATALOGUE = loadFallbackCatalogue()
 
 /**
- * Loads plans from the public gist (cached for 5 minutes).
- * Falls back to the bundled plans.json when the gist is unreachable or malformed.
+ * Loads plans from the public gist (polled every 30 seconds) and repairs
+ * common hand-editing slips in its JSON before validating it.
+ * Falls back to the bundled plans.json when the gist is unreachable or unusable.
  */
 export async function getCatalogue(): Promise<Catalogue> {
   try {
-    const response = await fetch(CATALOGUE_GIST_URL, {
+    // A 30-second bucket in the URL bypasses stale CDN copies so gist edits show up promptly.
+    const cacheBucket = Math.floor(Date.now() / 1000 / REVALIDATE_SECONDS)
+    const response = await fetch(`${CATALOGUE_GIST_URL}?v=${cacheBucket}`, {
       headers: { Accept: 'application/json' },
       next: { revalidate: REVALIDATE_SECONDS },
     })
@@ -218,7 +235,15 @@ export async function getCatalogue(): Promise<Catalogue> {
       throw new Error(`gist responded with ${response.status}`)
     }
 
-    const catalogue = parseCatalogue(await response.json())
+    const parsed = parseJsonWithRepair(await response.text())
+    if (!parsed) {
+      throw new Error('gist did not contain valid JSON')
+    }
+    if (parsed.repaired) {
+      console.info('[catalogue] Auto-repaired JSON typos from the gist')
+    }
+
+    const catalogue = parseCatalogue(parsed.value)
     if (!catalogue) {
       throw new Error('gist returned an invalid catalogue shape')
     }
