@@ -3,8 +3,8 @@
   "operatorName": "Hanuman Networks",
   "offerBanner": {
     "enabled": false,
-    "eyebrow": "LIMITED-TIME FESTIVE SPECIAL OFFER! (Offer valid until October 31 only!)",
-    "title": "Internet + Router for just ₹1,500 for 2 months! ఇంటర్నెట్ + రూటర్ 2 నెలలకు కేవలం ₹1,500 మాత్రమే!",
+    "eyebrow": "LIMITED-TIME FESTIVE SPECIAL OFFER! (Offer valid until January 31 only!)",
+    "title": "Get Prime Jiohotstar Zee5 Sonyliv,10+ OTTS for 3,099 (1 Year)!",
     "message": "Celebrate more. Pay less.",
     "ctaLabel": "Explore plans",
     "ctaTarget": "plans",
@@ -16,26 +16,31 @@
       "type": "ott",
       "name": "HN EMAX PACK",
       "pricing": [
+          {
+          "label": "Monthly",
+          "months": 1,
+          "price": 229
+        },
+
         {
           "label": "3 Months",
           "months": 3,
-          "price": 769
+          "price": 679
         },
         {
           "label": "6 Months",
           "months": 6,
-          "price": 1529
+          "price": 1349
         },
         {
           "label": "12 Months",
           "months": 12,
-          "price": 3019
+          "price": 2649
         }
       ],
-      "ottCount": 19,
+      "ottCount": 17,
       "ottApps": [
         "JIO HOTSTAR",
-        "ETV WIN",
         "ZEE5",
         "SONY LIV",
         "SUN NXT",
@@ -53,7 +58,7 @@
         "STAGE",
         "VRPLAY"
       ],
-      "note": "You can select Fancode, Prime video (1 Device) or Jio Hotstar",
+      "note": "You can select Prime video (1 Device) or Jio Hotstar Fancode",
       "category": "premium",
       "isPopular": true,
       "sortOrder": 1
@@ -79,7 +84,7 @@
           "price": 3589
         }
       ],
-      "ottCount": 18,
+      "ottCount": 19,
       "ottApps": [
         "AMAZON PRIME LITE",
         "JIO HOTSTAR",
@@ -117,7 +122,7 @@
           "price": 179
         },
         {
-          "label": "3 Monthly",
+          "label": "3 Months",
           "months": 3,
           "price": 529
         },
@@ -162,7 +167,7 @@
           "price": 159
         },
         {
-          "label": "3 Monthly",
+          "label": "3 Months",
           "months": 3,
           "price": 477
         },
@@ -268,9 +273,9 @@
       "name": "HN NETFLIX",
       "pricing": [
         {
-          "label": "Monthly",
+          "label": "28 Days",
           "months": 1,
-          "price": 149
+          "price": 169
         }
       ],
       "ottCount": 1,
@@ -467,7 +472,7 @@
     {
       "id": "andirod-ott-30mbps",
       "type": "combo",
-      "name": "Andirod Box + Ott + 30 Mbps",
+      "name": "Android Box + OTT + 30 Mbps",
       "speedMbps": 30,
       "tvChannels": 150,
       "tvChannelList": [
@@ -546,12 +551,12 @@
             {
               "label": "6 Months",
               "months": 6,
-              "price": 3880
+              "price": 3860
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 7749
+              "price": 7710
             }
           ]
         },
@@ -571,12 +576,12 @@
             {
               "label": "6 Months",
               "months": 6,
-              "price": 4480
+              "price": 4460
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 8949
+              "price": 8899
             }
           ]
         },
@@ -586,22 +591,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 870
+              "price": 850
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 2600
+              "price": 2540
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 5200
+              "price": 5050
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 10389
+              "price": 10050
             }
           ]
         },
@@ -611,22 +616,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 970
+              "price": 950
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 2900
+              "price": 2850
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 5800
+              "price": 5680
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 11589
+              "price": 11320
             }
           ]
         },
@@ -636,22 +641,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 1070
+              "price": 1050
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 3200
+              "price": 3130
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 6400
+              "price": 6250
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 12789
+              "price": 12450
             }
           ]
         }
@@ -664,7 +669,7 @@
     {
       "id": "Andirod-Box-30mbps",
       "type": "combo",
-      "name": "Andirod Box + 30 Mbps",
+      "name": "Android Box + 30 Mbps",
       "speedMbps": 30,
       "tvChannels": 150,
       "tvChannelList": [
@@ -726,7 +731,7 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 720
+              "price": 700
             }
           ]
         },
@@ -736,7 +741,7 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 820
+              "price": 800
             }
           ]
         },
@@ -746,12 +751,12 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 920
+              "price": 900
             }
           ]
         }
       ],
-      "note": "150+ Live News chanels, religion and local channle's",
+      "note": "150+ live news channels, religious and local channels",
       "category": "basic",
       "isPopular": false,
       "sortOrder": 1
@@ -770,7 +775,7 @@
         "ZEE5",
         "JIO HOTSTAR",
         "SUN NXT",
-        "SHERMAROO ME",
+        "SHEMAROO ME",
         "VZY",
         "HUNGAMA OTT",
         "AHA TELUGU",
@@ -779,7 +784,7 @@
         "FANCODE",
         "DISCOVERY+",
         "Tarang",
-        "AHA-Tamil",
+        "AHA TAMIL",
         "STAGE",
         "SHORTS TV",
         "VRPLAY"
@@ -842,22 +847,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 870
+              "price": 950
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 2609
+              "price": 2840
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 5219
+              "price": 5660
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 10339
+              "price": 11299
             }
           ]
         },
@@ -867,22 +872,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 970
+              "price": 1050
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 2909
+              "price": 3140
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 5819
+              "price": 6250
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 11539
+              "price": 12450
             }
           ]
         },
@@ -892,22 +897,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 1070
+              "price": 1150
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 3209
+              "price": 3450
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 6419
+              "price": 6860
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 12739
+              "price": 13699
             }
           ]
         }
@@ -995,22 +1000,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 970
+              "price": 1050
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 2859
+              "price": 3150
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 5719
+              "price": 6250
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 11339
+              "price": 12450
             }
           ]
         },
@@ -1020,22 +1025,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 1070
+              "price": 1150
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 3159
+              "price": 3450
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 6319
+              "price": 6850
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 12539
+              "price": 13499
             }
           ]
         },
@@ -1045,22 +1050,22 @@
             {
               "label": "Monthly",
               "months": 1,
-              "price": 1170
+              "price": 1250
             },
             {
               "label": "3 Months",
               "months": 3,
-              "price": 3459
+              "price": 3750
             },
             {
               "label": "6 Months",
               "months": 6,
-              "price": 6919
+              "price": 7450
             },
             {
               "label": "12 Months",
               "months": 12,
-              "price": 13739
+              "price": 14599
             }
           ]
         }
