@@ -693,6 +693,174 @@
     animation: pulse-ring-mint 2.6s ease-in-out infinite;
   }
 
+  /* ---------- Catalogue notice (gist diagnostics) ---------- */
+  .catalogue-notice {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 46px 14px 14px;
+    border: 1px solid rgba(246, 169, 74, 0.36);
+    border-radius: 16px;
+    background: linear-gradient(100deg, rgba(246, 169, 74, 0.13), rgba(246, 169, 74, 0.03));
+    color: var(--ivory);
+  }
+
+  .catalogue-notice[data-kind='syntax-error'],
+  .catalogue-notice[data-kind='shape-error'] {
+    border-color: rgba(255, 199, 126, 0.58);
+    background: linear-gradient(100deg, rgba(246, 169, 74, 0.24), rgba(246, 169, 74, 0.07));
+  }
+
+  .notice-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(246, 169, 74, 0.36);
+    border-radius: 12px;
+    background: rgba(246, 169, 74, 0.12);
+    color: var(--amber);
+  }
+
+  .notice-body {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .notice-title {
+    margin: 0;
+    color: var(--ivory);
+    font-size: 14.5px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .notice-desc {
+    margin: 4px 0 0;
+    color: var(--sage);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .notice-error-msg {
+    margin: 8px 0 0;
+    color: var(--amber-soft);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notice-issue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(7, 16, 15, 0.42);
+  }
+
+  .notice-loc {
+    flex: none;
+    color: var(--amber-soft);
+    font-size: 10.5px;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .notice-code {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    color: var(--sage);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .notice-code mark {
+    padding: 1px 3px;
+    border-radius: 4px;
+    background: rgba(246, 169, 74, 0.34);
+    color: var(--ivory);
+    font-weight: 700;
+  }
+
+  .notice-change {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: 6px;
+    color: var(--sage);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+
+  .notice-wrong {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(246, 169, 74, 0.16);
+    color: var(--amber-soft);
+    text-decoration: line-through;
+  }
+
+  .notice-right {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(103, 224, 190, 0.15);
+    color: var(--mint-soft);
+    font-weight: 700;
+    white-space: pre;
+  }
+
+  .notice-more {
+    margin: 8px 0 0;
+    color: var(--sage);
+    font-size: 11.5px;
+  }
+
+  .notice-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sage);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .notice-close:hover {
+    background: rgba(244, 239, 227, 0.08);
+    color: var(--ivory);
+  }
+
   /* ---------- Offer banner ---------- */
   .offer-banner {
     position: relative;

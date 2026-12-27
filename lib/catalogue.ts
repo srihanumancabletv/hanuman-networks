@@ -1,5 +1,5 @@
 import rawFallbackCatalogue from './plans.json'
-import { parseJsonWithRepair } from './catalogue-repair'
+import { analyzeJsonRepair, locateJsonError, type JsonFailure, type JsonIssue } from './catalogue-repair'
 import type {
   Catalogue,
   OfferBanner,
@@ -218,12 +218,24 @@ function loadFallbackCatalogue(): Catalogue {
 
 const FALLBACK_CATALOGUE = loadFallbackCatalogue()
 
+/** Owner-facing report about problems found in the gist. */
+export type CatalogueNotice =
+  | { kind: 'repaired'; fixes: JsonIssue[] }
+  | ({ kind: 'syntax-error' } & JsonFailure)
+  | { kind: 'shape-error'; message: string }
+
+export type CatalogueResult = {
+  catalogue: Catalogue
+  notice: CatalogueNotice | null
+}
+
 /**
  * Loads plans from the public gist (polled every 30 seconds) and repairs
- * common hand-editing slips in its JSON before validating it.
- * Falls back to the bundled plans.json when the gist is unreachable or unusable.
+ * common hand-editing slips in its JSON before validating it. Returns a notice
+ * with the row and suggested fix whenever the gist had to be repaired or
+ * could not be used, falling back to the bundled plans.json in that case.
  */
-export async function getCatalogue(): Promise<Catalogue> {
+export async function getCatalogue(): Promise<CatalogueResult> {
   try {
     // A 30-second bucket in the URL bypasses stale CDN copies so gist edits show up promptly.
     const cacheBucket = Math.floor(Date.now() / 1000 / REVALIDATE_SECONDS)
@@ -235,24 +247,44 @@ export async function getCatalogue(): Promise<Catalogue> {
       throw new Error(`gist responded with ${response.status}`)
     }
 
-    const parsed = parseJsonWithRepair(await response.text())
-    if (!parsed) {
-      throw new Error('gist did not contain valid JSON')
-    }
-    if (parsed.repaired) {
-      console.info('[catalogue] Auto-repaired JSON typos from the gist')
+    const rawText = await response.text()
+    let parsedValue: unknown
+    let notice: CatalogueNotice | null = null
+
+    try {
+      parsedValue = JSON.parse(rawText)
+    } catch (parseError) {
+      const analysis = analyzeJsonRepair(rawText)
+      try {
+        parsedValue = JSON.parse(analysis.text)
+      } catch {
+        const failure = locateJsonError(rawText, parseError, analysis.problems)
+        console.warn('[catalogue] Gist JSON could not be repaired:', failure.message)
+        return { catalogue: FALLBACK_CATALOGUE, notice: { kind: 'syntax-error', ...failure } }
+      }
+      if (analysis.fixes.length > 0) {
+        console.info(`[catalogue] Auto-repaired ${analysis.fixes.length} issue(s) in the gist JSON`)
+        notice = { kind: 'repaired', fixes: analysis.fixes }
+      }
     }
 
-    const catalogue = parseCatalogue(parsed.value)
+    const catalogue = parseCatalogue(parsedValue)
     if (!catalogue) {
-      throw new Error('gist returned an invalid catalogue shape')
+      console.warn('[catalogue] Gist JSON parsed but did not match the catalogue format')
+      return {
+        catalogue: FALLBACK_CATALOGUE,
+        notice: {
+          kind: 'shape-error',
+          message: 'The Gist is valid JSON now, but a plan is missing a required field or has a wrong value type (id, type, name, category, pricing, sortOrder and isPopular must all be valid).',
+        },
+      }
     }
-    return catalogue
+    return { catalogue, notice }
   } catch (error) {
     console.warn(
-      '[catalogue] Using bundled plans.json because the gist could not be used:',
+      '[catalogue] Using bundled plans.json because the gist could not be reached:',
       error instanceof Error ? error.message : error,
     )
-    return FALLBACK_CATALOGUE
+    return { catalogue: FALLBACK_CATALOGUE, notice: null }
   }
 }

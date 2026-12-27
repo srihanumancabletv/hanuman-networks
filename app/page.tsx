@@ -1,4 +1,5 @@
 import { CatalogueAutoRefresh } from '@/components/catalogue-auto-refresh'
+import { CatalogueNotice } from '@/components/catalogue-notice'
 import { Hero } from '@/components/hero'
 import { LanguageProvider } from '@/components/language-provider'
 import { PlanExplorer } from '@/components/plan-explorer'
@@ -9,7 +10,8 @@ import { getCatalogue } from '@/lib/catalogue'
 export const revalidate = 30
 
 export default async function Page() {
-  const { plans, whatsappNumber, offerBanner } = await getCatalogue()
+  const { catalogue, notice } = await getCatalogue()
+  const { plans, whatsappNumber, offerBanner } = catalogue
 
   return (
     <LanguageProvider>
@@ -17,6 +19,7 @@ export default async function Page() {
       <div className="app-shell" id="top">
         <SiteHeader whatsappNumber={whatsappNumber} />
         <main className="page-main">
+          {notice && <CatalogueNotice notice={notice} />}
           <Hero whatsappNumber={whatsappNumber} />
           <PlanExplorer plans={plans} whatsappNumber={whatsappNumber} offerBanner={offerBanner} />
         </main>
